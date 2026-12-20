@@ -5,8 +5,8 @@
    Firestore, and the database rules release it only to signed-in readers, and only from launch time. */
 (function () {
   'use strict';
-  const LAUNCH = 1798671600000;            // 31 December 2026, 00:00 West Africa Time
-  const KEY_DOC = 'Boa1626rwBW0kEqUX73zCLrHFtE3';         // users/{this id} holds the release key
+  const LAUNCH = 0;            // already open
+  const KEY_DOC = 'VVxjXh8QvMaXhnjWAnnPxfy3jut2';         // users/{this id} holds the release key
   const PDF_NAME = 'Kingdom-Principles-Interactive-Edition.pdf';
   const ROLES = ['Church member', 'Student', 'Professional', 'Entrepreneur', 'Pastor / Church leader', 'Parent', 'Other'];
   const $ = s => document.querySelector(s);
@@ -73,7 +73,7 @@
       'auth/too-many-requests': 'Too many attempts. Wait a few minutes and try again.',
       'auth/network-request-failed': 'No connection. Check your internet and try again.',
       'unavailable': 'No connection. Check your internet and try again.',
-      'permission-denied': 'The book is not open yet. It opens on 31 December 2026.'
+      'permission-denied': 'The book could not be opened just now. Please try again in a few minutes.'
     })[c] || (e && e.message) || 'Something went wrong.';
   }
 
@@ -153,8 +153,8 @@
     try {
       await profileFor(user);
       const snap = await db.collection('users').doc(KEY_DOC).get();
-      const k = snap.exists && snap.data().progress && snap.data().progress.kpk;
-      if (!k) throw Object.assign(new Error('The book is not open yet. It opens on 31 December 2026.'), { code: 'permission-denied' });
+      const k = snap.exists && snap.data().progress && snap.data().progress.k;
+      if (!k) throw Object.assign(new Error('The book could not be opened just now. Please try again in a few minutes.'), { code: 'permission-denied' });
       key = await crypto.subtle.importKey('raw', b64(k), 'AES-GCM', false, ['decrypt']);
       const code = new TextDecoder().decode(await decrypt('book.enc'));
       if (opened) return; opened = true;

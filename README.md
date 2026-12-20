@@ -4,11 +4,11 @@
 
 🌐 **https://onnijoseph.github.io/kingdom-principles/**
 
-## Launch 📅
+## Access 📖
 
-The site shows a countdown until **Thursday, 31 December 2026, 00:00 West Africa Time**. From then, readers create a free account or sign in, and the book opens.
+The book is open now. Readers create a free account or sign in, and the book opens.
 
-The book (`book.enc`) and the printable edition (`pdf.enc`) are encrypted. The key is released only to signed-in readers, and only from launch. The database rules enforce this, not the page.
+The book (`book.enc`) and the printable edition (`pdf.enc`) are encrypted. The key is released only to signed-in readers. The database rules enforce this, not the page.
 
 ## Accounts 👤
 
